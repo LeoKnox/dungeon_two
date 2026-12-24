@@ -9,6 +9,7 @@ const JUMP_VELOCITY = 4.5
 
 
 func _physics_process(delta: float) -> void:
+	get_input(delta)
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -28,7 +29,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
-	
+
 
 func get_input(delta):
 	var vy = velocity.y
@@ -39,5 +40,4 @@ func get_input(delta):
 	rotate_y(turn_speed * turn * delta)
 	velocity.y = vy
 	
-	get_input(delta)
 	move_and_slide()
