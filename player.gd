@@ -28,9 +28,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
-	#velocity.y -= gravity * delta
-	get_input(delta)
-	move_and_slide()
+	
 
 func get_input(delta):
 	var vy = velocity.y
@@ -40,3 +38,6 @@ func get_input(delta):
 	velocity += -transform.basis.z * move * speed
 	rotate_y(turn_speed * turn * delta)
 	velocity.y = vy
+	
+	get_input(delta)
+	move_and_slide()
