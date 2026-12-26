@@ -33,3 +33,6 @@ func _physics_process(delta: float) -> void:
 	if Vel.x != 0 or Vel.z != 0:
 		var LookDirection = Vector2(Vel.z, Vel.x)
 		Model.rotation.y = lerp_angle(Model.rotation.y, LookDirection.angle(), delta*5)
+
+func _process(delta):
+	CamArm.position = position
