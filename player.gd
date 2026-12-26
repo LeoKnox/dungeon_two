@@ -11,7 +11,7 @@ var Vel = Vector3.DOWN
 func _physics_process(delta: float) -> void:
 	var MoveDir = Vector3.ZERO
 	MoveDir.x = Input.get_action_strength("right") - Input.get_action_strength("left")
-	MoveDir.z = Input.get_action_strength("back") - Input.get_action_strength("forward")
+	MoveDir.z = Input.get_action_strength("down") - Input.get_action_strength("up")
 	MoveDir = MoveDir.rotated(Vector3.UP, CamArm.rotation.y).normalized()
 	
 	Vel.x= MoveDir.x*Speed
@@ -29,3 +29,7 @@ func _physics_process(delta: float) -> void:
 	set_velocity(Vel)
 	move_and_slide()
 	Vel = get_real_velocity()
+	
+	if Vel.x != 0 or Vel.z != 0:
+		var LookDirection = Vector2(Vel.z, Vel.x)
+		Model.rotation.y = lerp_angle(Model.rotation.y, LookDirection.angle(), delta*5)
