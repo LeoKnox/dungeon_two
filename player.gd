@@ -3,7 +3,7 @@ extends CharacterBody3D
 var Speed = 10.0
 var JumpStrength = 10.0
 var Gravity =20.0
-var vel = Vector3.DOWN
+var Vel = Vector3.DOWN
 
 @onready var CamArm = $CamArm
 @onready var Model = $MeshInstance3D
@@ -14,5 +14,12 @@ func _physics_process(delta: float) -> void:
 	MoveDir.z = Input.get_action_strength("Back") - Input.get_action_strength("Forward")
 	MoveDir = MoveDir.rotated(Vector3.UP, CamArm.rotation.y).normalized()
 	
-	vel.x= MoveDir.x*Speed
-	vel.z = MoveDir.z * Speed
+	Vel.x= MoveDir.x*Speed
+	Vel.z = MoveDir.z * Speed
+	
+	if is_on_floor():
+		if Input.is_action_just_pressed("Jump"):
+			Vel.y = JumpStrength
+		else:
+			Vel.y = 0
+	else: Vel.y -= Gravity * delta
