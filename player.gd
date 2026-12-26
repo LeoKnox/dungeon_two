@@ -10,8 +10,8 @@ var Vel = Vector3.DOWN
 
 func _physics_process(delta: float) -> void:
 	var MoveDir = Vector3.ZERO
-	MoveDir.x = Input.get_action_strength("Right") - Input.get_action_strength("Left")
-	MoveDir.z = Input.get_action_strength("Back") - Input.get_action_strength("Forward")
+	MoveDir.x = Input.get_action_strength("right") - Input.get_action_strength("left")
+	MoveDir.z = Input.get_action_strength("back") - Input.get_action_strength("forward")
 	MoveDir = MoveDir.rotated(Vector3.UP, CamArm.rotation.y).normalized()
 	
 	Vel.x= MoveDir.x*Speed
@@ -22,4 +22,10 @@ func _physics_process(delta: float) -> void:
 			Vel.y = JumpStrength
 		else:
 			Vel.y = 0
-	else: Vel.y -= Gravity * delta
+	else:
+		
+		Vel.y -= Gravity * delta
+	
+	set_velocity(Vel)
+	move_and_slide()
+	Vel = get_real_velocity()
