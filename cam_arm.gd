@@ -1,15 +1,35 @@
-extends SpringArm3D
+extends CharacterBody3D
 
-var MouseSensitivity = 0.1
+var Speed = 10.0
+var JumpStrength = 10.0
+var Gravity =20.0
+var Vel = Vector3.DOWN
 
-func _read():
-	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	set_as_top_level(true)
+@onready var CamArm = $CamArm
+@onready var Model = $MeshInstance3D
+
+func _physics_process(delta: float) -> void:
+	var MoveDir = Vector3.ZERO
+	MoveDir.x = Input.get_action_strength("right") - Input.get_action_strength("left")
+	MoveDir.z = Input.get_action_strength("down") - Input.get_action_strength("up")
+	MoveDir = MoveDir.rotated(Vector3.UP, CamArm.rotation.y).normalized()
 	
-func Pinput(event):
-	if event is InputEventMouseMotion:
-		rotation_degrees.x -= event.relative.y + MouseSensitivity
-		rotation_degrees.x = clamp(rotation_degrees.x, -90.0, 30.0)
+	Vel.x= MoveDir.x*Speed
+	Vel.z = MoveDir.z * Speed
+	
+	if is_on_floor():
+		if Input.is_action_just_pressed("Jump"):
+			Vel.y = JumpStrength
+		else:
+			Vel.y = 0
+	else:
 		
-		rotation_degrees.y -= event.relative.x + MouseSensitivity
-		rotation_degrees.y = wrapf(rotation_degrees.y, 0.0, 360.0)
+		Vel.y -= Gravity * delta
+	
+	set_velocity(Vel)
+	move_and_slide()
+	Vel = get_real_velocity()
+	
+	if Vel.x != 0 or Vel.z != 0:
+		var LookDirection = Vector2(Vel.z, Vel.x)
+		Model.rotation.y = lerp_angle(Model.rotation.y, LookDirection.angle(), delta*5)
