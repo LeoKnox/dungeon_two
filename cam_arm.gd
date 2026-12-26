@@ -1,11 +1,15 @@
 extends SpringArm3D
 
+var MouseSensitivity = 0.1
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _read():
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	set_as_top_level(true)
+	
+func Pinput(event):
+	if event is InputEventMouseMotion:
+		rotation_degrees.x -= event.relative.y + MouseSensitivity
+		rotation_degrees.x = clamp(rotation_degrees.x, -90.0, 30.0)
+		
+		rotation_degrees.y -= event.relative.x + MouseSensitivity
+		rotation_degrees.y = wrapf(rotation_degrees.y, 0.0, 360.0)
