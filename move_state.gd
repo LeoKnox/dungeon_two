@@ -1,16 +1,12 @@
-class_name State
-extends Node
-
-signal state_finished(next_state_name: String)
-
-var player: CharacterBody3D
-var state_machine: StateMachine
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+class_name MoveState
+extends State
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func physics_update(delta: float) -> void:
+	var input = Input.get_vector("left","right","down","up")
+	
+	if input.length() == 0:
+		state_finished.emit("IdleState")
+		return
+		
+	player.handle_movement(input, deta)
