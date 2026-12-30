@@ -3,6 +3,9 @@ extends CharacterBody3D
 
 const SPEED = 5.0
 
+func unhandled_input(event):
+	if Input.is_action_just_pressed("quit")
+		get_tree().quit()
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
