@@ -3,6 +3,9 @@ extends CharacterBody3D
 
 const SPEED = 5.0
 
+func _ready():
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+
 func unhandled_input(event):
 	if Input.is_action_just_pressed("quit"):
 		get_tree().quit()
