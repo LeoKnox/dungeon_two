@@ -1,5 +1,6 @@
 extends CharacterBody3D
 
+@onready var cam_arm = $CamArm
 
 const SPEED = 5.0
 
