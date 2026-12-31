@@ -20,3 +20,5 @@ func _physics_process(delta: float) -> void:
 	_cam_pivot.rotation.x += _camera_input_direction.y * delta
 	_cam_pivot.rotation.x = clamp(_cam_pivot.rotation.x, -PI / 6.0, PI / 3.0)
 	_cam_pivot.rotation.y -= _camera_input_direction.x * delta
+	
+	_camera_input_direction = Vector2.ZERO
