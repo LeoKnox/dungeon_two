@@ -1,18 +1,4 @@
-extends Node
-class_name State
+extends CharacterBody3D
 
-signal state_finished(next_state_name: String)
-
-var player: CharacterBody3D
-var state_machine: StateMachine
-
-
-
-func enter() -> void:
-	pass # Replace with function body.
-
-func exit() -> void:
-	pass # Replace with function body.
-
-func physics_update(delta: float) -> void:
-	pass
+@export_group("Camera")
+@export_range(0.0, 1.0) var mouse_sensitivity := 0.25
