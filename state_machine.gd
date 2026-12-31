@@ -17,4 +17,5 @@ func _unhandled_input(event: InputEvent) -> void:
 		_camera_input_direction = event.screen_relative * mouse_sensitivity
 		
 func _physics_process(delta: float) -> void:
-	_camera_pivot.rotation.x += _camera_input_direction.y * delta
+	_cam_pivot.rotation.x += _camera_input_direction.y * delta
+	_cam_pivot.rotation.x = clamp(_cam_pivot.rotation.x, -PI / 6.0, PI / 3.0)
