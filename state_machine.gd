@@ -5,6 +5,8 @@ extends CharacterBody3D
 
 var _camera_input_direction := Vector2.ZERO
 
+@onready var _cam_pivot: Node3D = %CameraPivot
+
 func _unhandled_input(event: InputEvent) -> void:
 	var is_camera_motion := (
 		event is InputEventMouseMotion and 
